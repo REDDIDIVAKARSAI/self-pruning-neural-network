@@ -1,12 +1,12 @@
 # 🧠 Self-Pruning Neural Network
 
-A PyTorch-based neural network that learns to **automatically prune unnecessary connections** during training using **L1-regularized gating mechanisms**.
+A PyTorch-based neural network that learns to automatically prune unnecessary connections during training using L1-regularized gating mechanisms.
 
 ---
 
 ## 🚀 Features
 
-- Custom **PrunableLinear layer** with learnable gates  
+- Custom PrunableLinear layer with learnable gates  
 - L1-based sparsity regularization  
 - CIFAR-10 training  
 - Accuracy vs Sparsity analysis  
@@ -18,49 +18,49 @@ A PyTorch-based neural network that learns to **automatically prune unnecessary 
 
 ## 🏗️ Project Structure
 
+```
 self-pruning-nn/
 │── app/
-│ ├── model.py
-│ ├── trainer.py
-│ ├── evaluator.py
-│ ├── llm_explainer.py
-│ ├── utils.py
-│ ├── config.py
-│ ├── main.py
+│   ├── model.py
+│   ├── trainer.py
+│   ├── evaluator.py
+│   ├── llm_explainer.py
+│   ├── utils.py
+│   ├── config.py
+│   ├── main.py
 │
 │── static/
-│ └── index.html
+│   └── index.html
 │
 │── outputs/
-│ ├── results.json
-│ ├── gate_hist.png
+│   ├── results.json
+│   ├── gate_hist.png
+│   ├── ui.png
 │
 │── run.py
 │── requirements.txt
 │── REPORT.md
 │── README.md
-
-
+```
 
 ---
 
 ## ⚙️ How It Works
 
-### 🔹 Prunable Layer
-Each weight is gated:
-
+### Prunable Layer
+```
 W' = W * sigmoid(gate)
-
+```
 
 - Gate near 0 → pruned connection  
 - Gate near 1 → active connection  
 
 ---
 
-### 🔹 Loss Function
-
+### Loss Function
+```
 Loss = CrossEntropy + λ * Σ(gates)
-
+```
 
 - L1 pushes gates toward zero  
 - Enables automatic pruning  
@@ -75,7 +75,7 @@ Loss = CrossEntropy + λ * Σ(gates)
 | 1e-4   | 36.49       | 0.00146     |
 | 1e-3   | 36.98       | 0.00146     |
 
-### 🔍 Observations
+### Observations
 
 - Increasing λ → more sparsity  
 - Accuracy remains stable  
@@ -83,31 +83,32 @@ Loss = CrossEntropy + λ * Σ(gates)
 
 ---
 
-## 📈 Gate Distribution
+## 📈 Output Screenshots
 
+### UI Result
+![UI Output](outputs/ui.png)
+
+### Gate Distribution
 ![Gate Histogram](outputs/gate_hist.png)
-
-- Spike near 0 → pruned connections  
-- Remaining values → important weights  
 
 ---
 
 ## ▶️ How to Run
 
 ### 1. Install dependencies
-
+```
 pip install -r requirements.txt
-
+```
 
 ### 2. Run server
-
+```
 python run.py
-
+```
 
 ### 3. Open UI
-
+```
 http://127.0.0.1:8000/static/index.html
-
+```
 
 ### 4. Run experiment
 Click **Run Experiment**
@@ -116,7 +117,7 @@ Click **Run Experiment**
 
 ## 🧠 LLM Explanation
 
-This project uses **Groq API** to automatically generate:
+This project uses Groq API to generate:
 - Accuracy vs sparsity insights  
 - Model behavior explanation  
 - Real-world implications  
@@ -139,18 +140,17 @@ This project uses **Groq API** to automatically generate:
 - Neural networks can self-prune during training  
 - L1 regularization induces sparsity  
 - Trade-off between model size and performance  
-- Useful for efficient AI systems  
 
 ---
 
 ## 👨‍💻 Author
 
-**Reddi Divakar Sai**  
+Reddi Divakar Sai  
 GitHub: https://github.com/REDDIDIVAKARSAI  
 
 ---
 
 ## ⭐ Notes
 
-- Educational project focused on concept demonstration  
-- Accuracy is not optimized for production  
+- Educational project  
+- Focused on concept demonstration  
