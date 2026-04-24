@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Self-Pruning NN</title>
+</head>
+<body>
+
+<h2>Run Self-Pruning Model</h2>
+
+<button onclick="run()">Run Experiment</button>
+
+<h3>Results</h3>
+<pre id="results"></pre>
+
+<h3>LLM Explanation</h3>
+<pre id="explanation"></pre>
+
+<script>
+async function run() {
+    const res = await fetch('/run', { method: 'POST' });
+    const data = await res.json();
+
+    document.getElementById("results").innerText =
+        JSON.stringify(data.results, null, 2);
+
+    document.getElementById("explanation").innerText =
+        data.llm_explanation;
+}
+</script>
+
+</body>
+</html>

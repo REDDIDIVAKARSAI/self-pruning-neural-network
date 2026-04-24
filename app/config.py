@@ -1,0 +1,5 @@
+DEVICE = "cuda"
+BATCH_SIZE = 256
+EPOCHS = 3
+LR = 1e-3
+LAMBDA_VALUES = [1e-5, 1e-4, 1e-3]
